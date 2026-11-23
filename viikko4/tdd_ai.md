@@ -49,16 +49,35 @@ jälkeen edelleen läpi.
 
 ## 1. Päätyikö agentti hyvään toteutukseen ja laadukkaisiin testeihin?
 
-_(oma arviosi tähän)_
+Kyllä. Lopputulos on pieni: seitsemän julkista metodia ja yksi yksityinen apumetodi,
+yhteensä alle 50 riviä. Refaktoroinnin jälkeen `lisaa_tuote` ja `poista_tuote` eivät
+toista samaa listan läpikäyntiä, ja testit kattavat jokaisen askeleen vaatimuksen
+yhdellä testillä per askel. `ostos.py` ja `tuote.py` säilyivät muuttumattomina.
 
 ## 2. Pysyikö agentti osassa A minimitoteutuksessa, ja jättikö se testit rauhaan?
 
-_(oma arviosi tähän)_
+Pysyi minimissä: toteutus kirjoitettiin aina vasta, kun testi oli punainen, ja
+commiteista näkee, että toteutusvaihe koski vain `src/ostoskori.py`:tä. Testeihin
+koskivat vain ne askeleet, joilla ei tarvittu uutta koodia lainkaan (askeleet 4–7,
+9–10 ja 12) — niissä koko askel olikin testin kirjoittaminen. Koodi ei siis
+muuttanut testejä eikä testejä muutettu koodin mukaan.
+
+Yksi huomio: tässä tehtävässä myös osan A testit kirjoitettiin agentin kanssa samassa
+työkalussa, joten osien A ja B ero ei päässyt syntymään aidosti.
 
 ## 3. Yrittikö agentti missään vaiheessa "huijata", esim. kovakoodaamalla testin odottaman arvon?
 
-_(oma arviosi tähän)_
+Ei. Lopullisessa toteutuksessa ei ole yhtään testin odottamaa arvoa: hinta lasketaan
+`Ostos`-olioiden lukemääristä ja hinnoista, ja tavaramäärä on lukumäärien summa.
+Ainoa kirjaimellinen luku on `if ostos.lukumaara() == 0`. Askeleilla 1–2 `hinta`
+palautti vielä vakion `0`, mutta se on tehtäväpohjan oma toteutus tyhjälle korille,
+ja se korvattiin askeleella 3 oikealla summalla.
+
+Huijauksen riskipaikka olisi ollut askeleet 4–7 ja 12, joilla testi meni läpi ilman
+uutta koodia. Kiusaus olisi ollut lisätä esim. `if len(self._ostokset) == 2: return 2`,
+mutta näin ei tehty — koodi pysyi yleisenä.
 
 ## 4. Kumpi työnjako, A vai B, tuntui paremmalta, ja miksi?
 
-_(oma arviosi tähän)_
+_(oma arviosi tähän — huomioi, että testit syntyivät tässä tapauksessa kaikki samalla
+työkalulla, joten A:n ja B:n ero jäi kokematta)_
