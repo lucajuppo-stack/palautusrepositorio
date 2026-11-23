@@ -28,7 +28,7 @@ class Ostoskori:
                 return
 
     def tyhjenna(self):
-        pass
+        self._ostokset = []
 
     def ostokset(self):
         return self._ostokset
