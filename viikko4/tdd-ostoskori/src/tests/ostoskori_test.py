@@ -48,3 +48,8 @@ class TestOstoskori(unittest.TestCase):
         self.kori.lisaa_tuote(maito)
 
         self.assertEqual(self.kori.hinta(), 6)
+
+    def test_yhden_tuotteen_jalkeen_ostoksia_on_yksi(self):
+        self.kori.lisaa_tuote(Tuote("Maito", 3))
+
+        self.assertEqual(len(self.kori.ostokset()), 1)
