@@ -49,10 +49,8 @@ jälkeen edelleen läpi.
 
 ## 1. Päätyikö agentti hyvään toteutukseen ja laadukkaisiin testeihin?
 
-Kyllä. Lopputulos on pieni: seitsemän julkista metodia ja yksi yksityinen apumetodi,
-yhteensä alle 50 riviä. Refaktoroinnin jälkeen `lisaa_tuote` ja `poista_tuote` eivät
-toista samaa listan läpikäyntiä, ja testit kattavat jokaisen askeleen vaatimuksen
-yhdellä testillä per askel. `ostos.py` ja `tuote.py` säilyivät muuttumattomina.
+Kyllä. Lopputulos oli lopulta suhteellisen pieni vain seitsemän uutta julkista metodia ja yksi yksityinen apumetodi,
+yhteensä alle 50 riviä.  `ostos.py` ja `tuote.py` ei muutettu.
 
 ## 2. Pysyikö agentti osassa A minimitoteutuksessa, ja jättikö se testit rauhaan?
 
@@ -69,15 +67,11 @@ työkalussa, joten osien A ja B ero ei päässyt syntymään aidosti.
 
 Ei. Lopullisessa toteutuksessa ei ole yhtään testin odottamaa arvoa: hinta lasketaan
 `Ostos`-olioiden lukemääristä ja hinnoista, ja tavaramäärä on lukumäärien summa.
-Ainoa kirjaimellinen luku on `if ostos.lukumaara() == 0`. Askeleilla 1–2 `hinta`
-palautti vielä vakion `0`, mutta se on tehtäväpohjan oma toteutus tyhjälle korille,
-ja se korvattiin askeleella 3 oikealla summalla.
 
 Huijauksen riskipaikka olisi ollut askeleet 4–7 ja 12, joilla testi meni läpi ilman
-uutta koodia. Kiusaus olisi ollut lisätä esim. `if len(self._ostokset) == 2: return 2`,
-mutta näin ei tehty — koodi pysyi yleisenä.
+uutta koodia. Prompteista kiinni.
 
 ## 4. Kumpi työnjako, A vai B, tuntui paremmalta, ja miksi?
 
-_(oma arviosi tähän — huomioi, että testit syntyivät tässä tapauksessa kaikki samalla
-työkalulla, joten A:n ja B:n ero jäi kokematta)_
+Testit syntyivät tässä tapauksessa kaikki samalla
+työkalulla, joten A:n ja B:n ero jäi kokematta. 
