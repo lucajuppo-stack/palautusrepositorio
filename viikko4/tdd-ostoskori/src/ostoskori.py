@@ -1,11 +1,13 @@
 from tuote import Tuote
+from ostos import Ostos
+
 
 class Ostoskori:
     def __init__(self):
-        pass
+        self._ostokset = []
 
     def tavaroita_korissa(self):
-        pass
+        return len(self._ostokset)
 
     def hinta(self):
         return 0
@@ -21,3 +23,4 @@ class Ostoskori:
 
     def ostokset(self):
         pass
+
