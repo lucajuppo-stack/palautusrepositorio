@@ -28,3 +28,9 @@ class TestOstoskori(unittest.TestCase):
         self.kori.lisaa_tuote(Tuote("Juusto", 5))
 
         self.assertEqual(self.kori.tavaroita_korissa(), 2)
+
+    def test_kahden_eri_tuotteen_jalkeen_korin_hinta_on_hintojen_summa(self):
+        self.kori.lisaa_tuote(Tuote("Maito", 3))
+        self.kori.lisaa_tuote(Tuote("Juusto", 5))
+
+        self.assertEqual(self.kori.hinta(), 8)
