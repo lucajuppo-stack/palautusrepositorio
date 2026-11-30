@@ -28,8 +28,10 @@ Hylkäyksen perustelu: tasatilanteet (myös 4-4) käsitellään `_equal_score`is
 
 **Olivatko ehdotetut muutokset hyviä?** Kolme neljästä oli perusteltuja ja pieniä; yksi oli väärä ja hylättiin. Kaikki hyväksytyt korjaukset olivat sellaisia, ettei testitulos muuttunut.
 
-**Kuinka hyödylliseksi koin katselmoinnin:** _(oma arviosi tähän)_
+**Kuinka hyödylliseksi koin katselmoinnin:** Jos työskelntelisi muiden kanssa itselle tuntemattomassa projektissa ja halauisi tietää mitä pr on saanut aikaan, niin hyvä työkalu. Lähinnä juuri koodin ymmärtämiseen. Tietty jos käyttäisi tekoälymallia mikä on koulutettu siten että seuraa yhteisiä aiemmin sovittuja sääntöjä.
 
-**Huomasiko agentti jotain, minkä olisin itse jättänyt huomaamatta? Entä jäikö siltä jotain oleellista huomaamatta?** _(oma arviosi tähän)_
+**Huomasiko agentti jotain, minkä olisin itse jättänyt huomaamatta? Entä jäikö siltä jotain oleellista huomaamatta?** 
+Huomasi jotain mitä en itse ollut huomannut. Ei jättänyt mitään oleellista.
 
-**Miltä kommentit tuntuivat verrattuna tiimikaverin antamaan palautteeseen, ja mitä palautteen antamisessa kannattaa ottaa huomioon, kun katselmoijana on ihminen?** _(oma arviosi tähän)_
+**Miltä kommentit tuntuivat verrattuna tiimikaverin antamaan palautteeseen, ja mitä palautteen antamisessa kannattaa ottaa huomioon, kun katselmoijana on ihminen?** 
+Palauta tekoälylätä on objektiivista ja täten sen kanssa on vaikea väitellä, tosin jos tekoäly tekee virheen se vastaanottaa palautteen paljon paremmin yleensä tosin ehkä sekin on kiinni siitä miten palautteen antaa. Pointti on että ei tarvitse pelätä sitä että satuttaako toisen tunteita.
