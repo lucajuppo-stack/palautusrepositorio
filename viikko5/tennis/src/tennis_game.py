@@ -12,19 +12,13 @@ class TennisGame:
             self.points2 = self.points2 + 1
 
     def get_score(self):
+        if self.points1 == self.points2:
+            return self._equal_score()
+
         score = ""
         temp_score = 0
 
-        if self.points1 == self.points2:
-            if self.points1 == 0:
-                score = "Love-All"
-            elif self.points1 == 1:
-                score = "Fifteen-All"
-            elif self.points1 == 2:
-                score = "Thirty-All"
-            else:
-                score = "Deuce"
-        elif self.points1 >= 4 or self.points2 >= 4:
+        if self.points1 >= 4 or self.points2 >= 4:
             minus_result = self.points1 - self.points2
 
             if minus_result == 1:
@@ -53,3 +47,12 @@ class TennisGame:
                     score = score + "Forty"
 
         return score
+
+    def _equal_score(self):
+        if self.points1 == 0:
+            return "Love-All"
+        if self.points1 == 1:
+            return "Fifteen-All"
+        if self.points1 == 2:
+            return "Thirty-All"
+        return "Deuce"
