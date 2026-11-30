@@ -1,6 +1,9 @@
 POINT_NAMES = ["Love", "Fifteen", "Thirty", "Forty"]
 MIN_POINTS_FOR_ENDGAME = 4
 DEUCE_POINTS = 3
+WIN_BY = 2
+
+
 class TennisGame:
     def __init__(self, player1_name, player2_name):
         self.player1_name = player1_name
@@ -29,14 +32,11 @@ class TennisGame:
         return "Deuce"
 
     def _endgame_score(self):
-        point_difference = self.points1 - self.points2
-        if point_difference == 1:
-            return "Advantage player1"
-        if point_difference == -1:
-            return "Advantage player2"
-        if point_difference >= 2:
-            return "Win for player1"
-        return "Win for player2"
+        leader = "player1" if self.points1 > self.points2 else "player2"
+        point_difference = abs(self.points1 - self.points2)
+        if point_difference >= WIN_BY:
+            return f"Win for {leader}"
+        return f"Advantage {leader}"
 
     def _point_name(self, points):
         return POINT_NAMES[points]
