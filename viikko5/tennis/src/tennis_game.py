@@ -1,6 +1,6 @@
 POINT_NAMES = ["Love", "Fifteen", "Thirty", "Forty"]
 MIN_POINTS_FOR_ENDGAME = 4
-DEUCE_POINTS = 3
+DEUCE_POINTS = len(POINT_NAMES) - 1
 WIN_BY = 2
 
 
@@ -34,11 +34,16 @@ class TennisGame:
         return "Deuce"
 
     def _endgame_score(self):
-        leader = "player1" if self.points1 > self.points2 else "player2"
+        leader = self.player1_name if self.points1 > self.points2 else self.player2_name
         point_difference = abs(self.points1 - self.points2)
         if point_difference >= WIN_BY:
             return f"Win for {leader}"
         return f"Advantage {leader}"
 
     def _point_name(self, points):
+        """Palauttaa pistemäärää 0-3 vastaavan tenniksen pisteen nimen.
+
+        Väli on taattu: get_score hoitaa tasatilanteen ja lopputilanteen
+        ennen tätä kutsua, joten indeksi ei voi ylittää taulukkoa.
+        """
         return POINT_NAMES[points]
