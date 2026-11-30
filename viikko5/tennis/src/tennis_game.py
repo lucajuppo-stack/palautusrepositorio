@@ -1,5 +1,6 @@
 POINT_NAMES = ["Love", "Fifteen", "Thirty", "Forty"]
-
+MIN_POINTS_FOR_ENDGAME = 4
+DEUCE_POINTS = 3
 class TennisGame:
     def __init__(self, player1_name, player2_name):
         self.player1_name = player1_name
@@ -17,29 +18,14 @@ class TennisGame:
         if self.points1 == self.points2:
             return self._equal_score()
 
-        if self.points1 >= 4 or self.points2 >= 4:
+        if self.points1 >= MIN_POINTS_FOR_ENDGAME or self.points2 >= MIN_POINTS_FOR_ENDGAME:
             return self._endgame_score()
 
-        score = ""
-        temp_score = 0
-        for i in range(1, 3):
-            if i == 1:
-                temp_score = self.points1
-            else:
-                score = score + "-"
-                temp_score = self.points2
-
-            score = score + self._point_name(temp_score)
-
-        return score
+        return f"{self._point_name(self.points1)}-{self._point_name(self.points2)}"
 
     def _equal_score(self):
-        if self.points1 == 0:
-            return "Love-All"
-        if self.points1 == 1:
-            return "Fifteen-All"
-        if self.points1 == 2:
-            return "Thirty-All"
+        if self.points1 < DEUCE_POINTS:
+            return f"{POINT_NAMES[self.points1]}-All"
         return "Deuce"
 
     def _endgame_score(self):
