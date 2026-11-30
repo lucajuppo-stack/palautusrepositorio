@@ -12,10 +12,12 @@ class TennisGame:
         self.points2 = 0
 
     def won_point(self, player_name):
-        if player_name == "player1":
-            self.points1 = self.points1 + 1
+        if player_name == self.player1_name:
+            self.points1 += 1
+        elif player_name == self.player2_name:
+            self.points2 += 1
         else:
-            self.points2 = self.points2 + 1
+            raise ValueError(f"Unknown player: {player_name}")
 
     def get_score(self):
         if self.points1 == self.points2:
