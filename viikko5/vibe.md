@@ -38,8 +38,7 @@ Heikkoudet, jotka huomasin lukiessani:
 Kyllä. `Varasto` pysyi koskemattomana, reitit ovat lyhyitä ja validointi on erotettu nimetyiksi funktioiksi. Rakenteeseen joutui puuttumaan kahdesti: `create_app` oli ensin 17 lausetta (`pylint R0915`, yli rajan 10), ja reittien rekisteröinti jaettiin kolmeksi funktioksi, jotta CI:n pylint menee läpi. Katselmoinnissa korjattiin lisäksi kovakoodattu `secret_key` (nyt ympäristömuuttujasta), käsin kootut lomake-`action`-osoitteet (`url_for`) ja `float()`in hyväksymät `nan`/`inf`.
 
 ## Mitä uutta opin
-
-_(oma arviosi tähän)_
+Empä pahemmin oppinut uutta näiden kanssa työskennellyt aika paljon. 
 
 ## Arvio: päätyikö agentti toimivaan ja hyvään ratkaisuun
 
